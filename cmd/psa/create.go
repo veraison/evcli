@@ -77,7 +77,7 @@ Note that the default profile is http://arm.com/psa/2.0.0.
 			evidence := psatoken.Evidence{}
 
 			if validate {
-				if err = evidence.SetClaims(claims); err != nil {
+				if err := evidence.SetClaims(claims); err != nil {
 					return err
 				}
 			} else {

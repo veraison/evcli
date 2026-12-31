@@ -18,7 +18,7 @@ var verifyAsCmd = &cobra.Command{
 	Short: "use Veraison REST API to verify PSA tokens",
 	Run: func(cmd *cobra.Command, args []string) {
 		if len(args) == 0 {
-			cmd.Help() // nolint: errcheck
+			_ = cmd.Help()
 			os.Exit(0)
 		}
 	},

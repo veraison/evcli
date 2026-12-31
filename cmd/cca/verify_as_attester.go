@@ -109,15 +109,15 @@ and realm signing key (RAK).
 
 			eb := attesterEvidenceBuilder{Pclaims: pClaims, Rclaims: rClaims, Psigner: platSigner, Rsigner: realmSigner}
 
-			if err = attesterVeraisonClient.SetEvidenceBuilder(eb); err != nil {
+			if err := attesterVeraisonClient.SetEvidenceBuilder(eb); err != nil {
 				return err
 			}
 
-			if err = attesterVeraisonClient.SetSessionURI(attesterAPIURL); err != nil {
+			if err := attesterVeraisonClient.SetSessionURI(attesterAPIURL); err != nil {
 				return err
 			}
 
-			if err = attesterVeraisonClient.SetNonceSz(attesterNonceSz); err != nil {
+			if err := attesterVeraisonClient.SetNonceSz(attesterNonceSz); err != nil {
 				return err
 			}
 
@@ -175,7 +175,7 @@ func attesterCheckSubmitArgs() error {
 	return nil
 }
 
-func (eb attesterEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) ([]byte, string, error) {
+func (eb attesterEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) (token []byte, mediaType string, err error) {
 	for _, ct := range accept {
 		if ct != CCATokenMediaType {
 			continue

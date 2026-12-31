@@ -26,7 +26,7 @@ func loadCCAClaimsFromFile(fs afero.Fs, fn string, validate bool) (*ccatoken.Evi
 	return ccatoken.DecodeEvidenceFromJSON(buf)
 }
 
-func loadUnValidatedCCAClaimsFromFile(fs afero.Fs, fn string) (platform.IClaims, realm.IClaims, error) {
+func loadUnValidatedCCAClaimsFromFile(fs afero.Fs, fn string) (pc platform.IClaims, rc realm.IClaims, err error) {
 	var c ccatoken.JSONCollection
 
 	buf, err := afero.ReadFile(fs, fn)

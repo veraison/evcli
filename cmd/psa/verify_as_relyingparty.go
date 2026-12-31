@@ -80,16 +80,16 @@ previous invocation to "evcli psa create".
 				return err
 			}
 
-			if err = veraisonClient.SetNonce(nonce); err != nil {
+			if err := veraisonClient.SetNonce(nonce); err != nil {
 				return err
 			}
 
-			if err = veraisonClient.SetSessionURI(relyingPartyAPIURL); err != nil {
+			if err := veraisonClient.SetSessionURI(relyingPartyAPIURL); err != nil {
 				return err
 			}
 
 			eb := relyingPartyEvidenceBuilder{Token: token, Nonce: nonce}
-			if err = veraisonClient.SetEvidenceBuilder(eb); err != nil {
+			if err := veraisonClient.SetEvidenceBuilder(eb); err != nil {
 				return err
 			}
 
@@ -144,7 +144,7 @@ type relyingPartyEvidenceBuilder struct {
 	Nonce []byte
 }
 
-func (eb relyingPartyEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) ([]byte, string, error) {
+func (eb relyingPartyEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) (token []byte, mediaType string, err error) {
 	for _, ct := range accept {
 		if ct == PSATokenMediaType {
 			if bytes.Equal(nonce, eb.Nonce) {

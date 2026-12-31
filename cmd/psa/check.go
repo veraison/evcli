@@ -76,7 +76,7 @@ es256.jwk and dump the embedded claims to standard output:
 			if checkClaimsFile == nil || *checkClaimsFile == "" {
 				fmt.Printf(">> embedded claims:\n%s\n", claims)
 			} else {
-				err = afero.WriteFile(fs, *checkClaimsFile, []byte(claims), 0644)
+				err = afero.WriteFile(fs, *checkClaimsFile, claims, 0644)
 				if err != nil {
 					return fmt.Errorf("error saving PSA attestation claims to file %s: %w", *checkClaimsFile, err)
 				}

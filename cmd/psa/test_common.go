@@ -129,7 +129,7 @@ fa5ae5a543c4277a6a600d45a24942baaee3eee9cdaf6042b0fd7031ea777b14782fe3a8
 			"psa-verification-service-indicator": "https://psa-verifier.org",
 			"psa-nonce": "QUp8F0FBs9DpodKK8xUg8NQimf6sQAfe2J1ormzZLxk="
 		  }`)
-testValidRFC9783Claims = []byte(`{
+	testValidRFC9783Claims = []byte(`{
 		"eat-profile": "tag:psacertified.org,2023:psa#tfm",
 		"psa-client-id": 1,
 		"psa-security-lifecycle": 12288,

@@ -155,7 +155,7 @@ type relyingPartyEvidenceBuilder struct {
 	Nonce []byte
 }
 
-func (eb relyingPartyEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) ([]byte, string, error) {
+func (eb relyingPartyEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) (token []byte, mediaType string, err error) {
 	for _, ct := range accept {
 		if ct == CCATokenMediaType {
 			if bytes.Equal(nonce, eb.Nonce) {
