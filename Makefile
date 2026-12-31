@@ -12,6 +12,7 @@ GO111MODULE := on
 
 GOPKG += github.com/veraison/evcli/v2/cmd/psa
 GOPKG += github.com/veraison/evcli/v2/cmd/cca
+GOPKG += github.com/veraison/evcli/v2/common
 
 MOCKGEN := $(shell go env GOPATH)/bin/mockgen
 INTERFACES := common/iveraisonclient.go
