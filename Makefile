@@ -18,28 +18,17 @@ MOCKGEN := $(shell go env GOPATH)/bin/mockgen
 INTERFACES := common/iveraisonclient.go
 MOCKPKG := mocks
 
-GOLINT ?= golangci-lint
+# the default (.) only lints the root package
+GOMODS := ./...
+include mk/lint.mk
+include mk/cover.mk
 
-ifeq ($(MAKECMDGOALS),lint)
-GOLINT_ARGS ?= run --timeout=3m
-else
-  ifeq ($(MAKECMDGOALS),lint-extra)
-  GOLINT_ARGS ?= run --timeout=3m --issues-exit-code=0 -E dupl -E gocritic -E lll -E prealloc
-  endif
-endif
-
-.PHONY: lint lint-extra
-lint lint-extra: _mocks; $(GOLINT) $(GOLINT_ARGS)
+lint-hook-pre: _mocks
+coverage cover test-cover: _mocks
 
 ifeq ($(MAKECMDGOALS),test)
 GOTEST_ARGS ?= -v -race $(GOPKG)
-else
-  ifeq ($(MAKECMDGOALS),test-cover)
-  GOTEST_ARGS ?= -short -cover $(GOPKG)
-  endif
 endif
-
-COVER_THRESHOLD := $(shell grep '^name: cover' .github/workflows/ci-go-cover.yml | cut -c13-)
 
 define MOCK_template
 mock_$(1): $(1)
@@ -61,21 +50,21 @@ build: evcli
 evcli: $(shell find . -name \*.go)
 	go build
 
-.PHONY: test test-cover
-test test-cover: _mocks; go test $(GOTEST_ARGS)
+.PHONY: test
+test: _mocks; go test $(GOTEST_ARGS)
 
 .PHONY: clean
 clean: ; $(RM) $(CLEANFILES)
 
 presubmit:
 	@echo
-	@echo ">>> Check that the reported coverage figures are $(COVER_THRESHOLD)"
+	@echo ">>> Check that the coverage figures are above the thresholds in .testcoverage.yml"
 	@echo
-	$(MAKE) test-cover
+	$(MAKE) coverage
 	@echo
 	@echo ">>> Fix any lint error"
 	@echo
-	$(MAKE) lint-extra
+	$(MAKE) lint
 
 .PHONY: licenses
 licenses: ; @./scripts/licenses.sh
@@ -85,9 +74,8 @@ help:
 	@echo "Available targets:"
 	@echo "  * build:      build evcli executable"
 	@echo "  * test:       run unit tests for $(GOPKG)"
-	@echo "  * test-cover: run unit tests and measure coverage for $(GOPKG)"
-	@echo "  * lint:       lint sources using default configuration"
-	@echo "  * lint-extra: lint sources using default configuration and some extra checkers"
+	@echo "  * coverage:   check that unit test coverage is above the thresholds in .testcoverage.yml"
+	@echo "  * lint:       lint sources using .golangci.yml"
 	@echo "  * presubmit:  check you are ready to push your local branch to remote"
 	@echo "  * help:       print this menu"
 	@echo "  * licenses:   check licenses of dependent packages"
