@@ -101,10 +101,10 @@ func Test_CheckCmd_key_invalid(t *testing.T) {
 		},
 	)
 
-	expectedErr := `error decoding verification key from es256.jwk: failed to parse key: invalid key type from JSON ()`
+	expectedErr := `error decoding verification key from es256.jwk: failed to parse key`
 
 	err = cmd.Execute()
-	assert.EqualError(t, err, expectedErr)
+	assert.ErrorContains(t, err, expectedErr)
 }
 
 func Test_CheckCmd_key_mismatch(t *testing.T) {

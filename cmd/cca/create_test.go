@@ -126,10 +126,10 @@ func Test_CreateCmd_RAK_invalid(t *testing.T) {
 			},
 		)
 
-		expectedErr := `error decoding RAK signing key from es384.jwk: failed to parse key: invalid key type from JSON ()`
+		expectedErr := `error decoding RAK signing key from es384.jwk: failed to parse key`
 
 		err = cmd.Execute()
-		assert.EqualError(t, err, expectedErr, "wrong result for %s", testVec.name)
+		assert.ErrorContains(t, err, expectedErr, "wrong result for %s", testVec.name)
 	}
 }
 
@@ -181,10 +181,10 @@ func Test_CreateCmd_IAK_invalid(t *testing.T) {
 			},
 		)
 
-		expectedErr := `error decoding IAK signing key from es256.jwk: failed to parse key: invalid key type from JSON ()`
+		expectedErr := `error decoding IAK signing key from es256.jwk: failed to parse key`
 
 		err = cmd.Execute()
-		assert.EqualError(t, err, expectedErr, "wrong result for %s", testVec.name)
+		assert.ErrorContains(t, err, expectedErr, "wrong result for %s", testVec.name)
 	}
 }
 

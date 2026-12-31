@@ -14,7 +14,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/lestrrat-go/jwx/v2/jwk"
+	"github.com/lestrrat-go/jwx/v4/jwk"
 	"github.com/spf13/afero"
 	cose "github.com/veraison/go-cose"
 )
@@ -32,7 +32,8 @@ func getAlgAndKeyFromJWK(rawJWK []byte) (cose.Algorithm, crypto.Signer, error) {
 		return alg, sKey, fmt.Errorf("failed to parse key: %w", err)
 	}
 
-	if err := key.Raw(&sKey); err != nil {
+	sKey, err = jwk.Export[crypto.Signer](key)
+	if err != nil {
 		return alg, sKey, fmt.Errorf("failed to create key: %w", err)
 	}
 
@@ -68,11 +69,14 @@ func SignerFromJWK(rawJWK []byte) (cose.Signer, error) {
 
 // PubKeyFromJWK extracts a crypto.PublicKey from the supplied JSON Web Key
 func PubKeyFromJWK(rawJWK []byte) (crypto.PublicKey, error) {
-	var pKey crypto.PublicKey
-
-	err := jwk.ParseRawKey(rawJWK, &pKey)
+	key, err := jwk.ParseKey(rawJWK)
 	if err != nil {
-		return nil, fmt.Errorf("%w", err)
+		return nil, fmt.Errorf("failed to parse key: %w", err)
+	}
+
+	pKey, err := jwk.Export[crypto.PublicKey](key)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create key: %w", err)
 	}
 
 	return pKey, nil

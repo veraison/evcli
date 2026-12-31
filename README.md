@@ -2,7 +2,7 @@
 
 ## Installing and configuring
 
-To install the `evcli` command, do:
+To install the `evcli` command (Go 1.26 also needs `GOEXPERIMENT=jsonv2`), do:
 
 ```shell
 go install github.com/veraison/evcli/v2@latest
