@@ -1,2 +1,4 @@
 mocks/
 evcli
+cover.out
+tools-bin/

@@ -89,15 +89,15 @@ to be created on the fly based on the attester's claims and signing IAK.
 			}
 
 			eb := attesterEvidenceBuilder{Claims: claims, Signer: signer}
-			if err = attesterVeraisonClient.SetEvidenceBuilder(eb); err != nil {
+			if err := attesterVeraisonClient.SetEvidenceBuilder(eb); err != nil {
 				return err
 			}
 
-			if err = attesterVeraisonClient.SetSessionURI(attesterAPIURL); err != nil {
+			if err := attesterVeraisonClient.SetSessionURI(attesterAPIURL); err != nil {
 				return err
 			}
 
-			if err = attesterVeraisonClient.SetNonceSz(attesterNonceSz); err != nil {
+			if err := attesterVeraisonClient.SetNonceSz(attesterNonceSz); err != nil {
 				return err
 			}
 
@@ -178,7 +178,7 @@ type attesterEvidenceBuilder struct {
 	Signer cose.Signer
 }
 
-func (eb attesterEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) ([]byte, string, error) {
+func (eb attesterEvidenceBuilder) BuildEvidence(nonce []byte, accept []string) (token []byte, mediaType string, err error) {
 	for _, ct := range accept {
 		if ct != PSATokenMediaType {
 			continue

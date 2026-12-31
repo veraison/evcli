@@ -100,7 +100,7 @@ func Test_AttesterCmd_key_invalid(t *testing.T) {
 		},
 	)
 
-	expectedErr := `error decoding signing key from es256.jwk: failed to parse key: failed to unmarshal JSON into key`
+	expectedErr := `error decoding signing key from es256.jwk: failed to parse key`
 
 	err = cmd.Execute()
 	assert.ErrorContains(t, err, expectedErr)

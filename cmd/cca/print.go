@@ -13,7 +13,7 @@ import (
 )
 
 var (
-	printTokenFile  *string
+	printTokenFile *string
 )
 
 var printCmd = NewPrintCmd(common.Fs)

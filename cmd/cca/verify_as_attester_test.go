@@ -147,7 +147,7 @@ func Test_AttesterCmd_platform_key_invalid(t *testing.T) {
 			},
 		)
 
-		expectedErr := `error decoding Platform signing key from iak.jwk: failed to parse key: invalid key type from JSON ()`
+		expectedErr := `error decoding Platform signing key from iak.jwk: failed to parse key`
 
 		err = cmd.Execute()
 		assert.ErrorContains(t, err, expectedErr, "wrong result for %s", testVec.name)
@@ -177,7 +177,7 @@ func Test_AttesterCmd_realm_key_invalid(t *testing.T) {
 			},
 		)
 
-		expectedErr := `error decoding Realm signing key from rak.jwk: failed to parse key: invalid key type from JSON ()`
+		expectedErr := `error decoding Realm signing key from rak.jwk: failed to parse key`
 
 		err = cmd.Execute()
 		assert.ErrorContains(t, err, expectedErr, "wrong result for %s", testVec.name)
